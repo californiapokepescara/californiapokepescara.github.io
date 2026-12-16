@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poke Pal — Build Your Bowl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Courier+Prime:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#f2766a;--coral-d:#e05d50;--coral-l:#ffe2dc;--teal:#0d6a6e;--teal-d:#0a5155;--teal-l:#d5efec;--cream:#fff8f0;--ink:#0f3b3e;--u:min(100vw,177.78vh)/100}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Fredoka,sans-serif;color:var(--ink);cursor:none;background:#aeb8b8;user-select:none}button,input,select{font:inherit}button{cursor:none;border:0}
+#counter{position:fixed;inset:-2%;background-image:linear-gradient(90deg,rgba(8,29,30,.14),transparent 30%,transparent 70%,rgba(8,29,30,.14)),url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042539_bee90308-05ef-4b87-a91f-6b86c7e02f94.png&w=2400&q=86");background-size:cover;background-position:center;filter:saturate(.88)}
+#counter:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,transparent 48%,rgba(0,0,0,.24) 100%);pointer-events:none}
+#scene{container-type:size;position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}
+#band{position:absolute;z-index:20;left:0;top:0;width:100%;height:3.1%;background:var(--coral);display:flex;align-items:center;padding:0 2.2%;gap:2.1%;font-size:clamp(9px,.83vw,14px);font-weight:600}
+#band:after{content:"";position:absolute;top:100%;left:0;width:100%;height:.7%;background:radial-gradient(circle at 50% 0,var(--coral) 0 50%,transparent 53%) 0 0/1.35% 100% repeat-x}
+#band a{color:var(--teal-d);text-decoration:none;position:relative;white-space:nowrap}#band a:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--teal-d);transform:scaleX(0);transform-origin:left;transition:.2s}#band a:hover:after{transform:scaleX(1)}
+#how{margin-left:auto;color:var(--teal-d);font-weight:700;white-space:nowrap}#how button{background:transparent;color:inherit;font-weight:700}
+#helpPop{display:none;position:absolute;right:2%;top:115%;width:210px;padding:14px;background:var(--cream);border-radius:14px;box-shadow:0 8px 24px #0003;font-size:12px;line-height:1.55;z-index:60}#helpPop.show{display:block}
+#logo{position:absolute;left:2.2%;top:4.6%;font:3.9cqw/.82 "Lilita One";font-size:3.9cqw;color:var(--teal);-webkit-text-stroke:.16cqw white;paint-order:stroke fill;filter:drop-shadow(2px 3px 1px #0002);z-index:4}#logo span{display:block;color:var(--coral)}
+#tagline{position:absolute;left:10.1%;top:5.2%;font:1.8cqw "Caveat Brush";font-size:1.8cqw;color:var(--coral-d);transform:rotate(-5deg);z-index:4}
+.sticker{position:absolute;font:2.1cqw "Caveat Brush";font-size:2.1%;z-index:8;pointer-events:none}.sticker.top{right:4%;top:6%;color:var(--teal);transform:rotate(3deg)}.sticker.left{left:2%;top:51.6%;color:var(--coral-d);transform:rotate(-3deg)}.sticker.right{right:3%;bottom:3%;color:var(--coral-d);transform:rotate(-6deg)}
+#intro{position:absolute;inset:0;z-index:12;transition:opacity .55s,transform .55s}
+#introCopy{position:absolute;left:7%;top:17%;width:27%;transition:.55s}
+#introCopy h1{font:3.6cqw/1.02 "Lilita One";font-size:3.6cqw;color:var(--teal);margin:0 0 1.4%}
+#introCopy p{font-size:1.05cqw;line-height:1.45;margin:0;max-width:90%}
+#closedBox{position:absolute;left:32.5%;top:16.4%;width:38%;height:30%;background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042539_7e258e75-50d8-422c-8395-8506fa6fa210.png&w=1500&q=86");background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 10px 10px #0005);transition:.5s;cursor:none}
+#closedBox:hover{transform:translateY(-8px) rotate(-1deg)}
+#openBtn{position:absolute;left:50%;top:46%;transform:translateX(-50%);padding:1.15% 2.4%;border-radius:99px;background:var(--teal);color:white;font-weight:700;font-size:1.05cqw;box-shadow:0 5px 0 var(--teal-d);white-space:nowrap}
+#openBtn:hover{background:var(--teal-d);transform:translateX(-50%) translateY(-2px)}
+#builder{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s}
+body.open #intro{opacity:0;pointer-events:none;transform:translateY(-20px)}
+body.open #builder{opacity:1;pointer-events:auto}
+body.open #closedBox{transform:translateY(-50px) rotate(-4deg);opacity:0}
+body.open #introCopy{transform:translateX(-50px);opacity:0}
+.pan{position:absolute;width:9.2%;height:9.4%;background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042539_ad6880ac-f262-4716-90ed-24c287232feb.png&w=1500&q=86");background-repeat:no-repeat;background-size:400% 200%;filter:drop-shadow(0 7px 7px #0005);transition:transform .18s;cursor:none}
+.pan:hover{transform:translateY(-5px) scale(1.03)}
+.pan .tag,.bottle .tag,.side .tag{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--teal);color:white;border-radius:20px;padding:.28em .8em;font-size:clamp(8px,.68vw,12px);font-weight:600;box-shadow:0 3px 4px #0002}
+.pan.used .tag{background:var(--coral-d)}
+.pan .tag b{display:inline-grid;place-items:center;background:white;color:var(--teal);border-radius:50%;width:1.5em;height:1.5em;margin-right:.3em}
+#bento{position:absolute;left:29.5%;top:22.4%;width:42%;height:28%;background:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042538_bdab28e0-83c2-48fc-8f65-12d376fddcaf.png&w=1500&q=86") center/contain no-repeat;filter:drop-shadow(0 10px 10px #0005);transition:filter .2s}
+#bento.hovered{filter:drop-shadow(0 0 13px var(--coral)) drop-shadow(0 10px 10px #0005)}
+#bowl{position:absolute;left:5.8%;top:4%;width:48%;height:92%;background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042538_efc215bc-128e-481e-a1e2-3d026dd6ab81.png&w=1500&q=86");background-size:200% 100%;background-position:left center;background-repeat:no-repeat;filter:drop-shadow(0 7px 8px #0006);transition:transform .35s;z-index:2}
+#bowl.rice{background-position:right center}
+#riceSurface{position:absolute;left:11%;top:12%;width:78%;height:62%;border-radius:50%;pointer-events:none;overflow:hidden}
+#piles{position:absolute;inset:0;overflow:visible}
+.pile{position:absolute;width:42%;height:42%;background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042538_7987a8aa-885b-4db2-a664-50e7ee9fb13f.png&w=1500&q=86");background-repeat:no-repeat;background-size:400% 200%;filter:drop-shadow(0 6px 6px #0007);transform:translate(-50%,-50%);cursor:none;animation:drop .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes drop{0%{transform:translate(-50%,-90%) scale(1.25)}55%{transform:translate(-50%,-50%) scale(1.08,.9)}100%{transform:translate(-50%,-50%) scale(1)}}
+#sauceCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#sideSpot{position:absolute;left:68%;top:24%;width:26%;height:58%;z-index:3;display:grid;place-items:center}
+#sideCard{background:var(--cream);color:var(--coral-d);font:1.55cqw "Caveat Brush";font-size:1.55cqw;text-align:center;padding:7% 9%;transform:rotate(-2deg);box-shadow:0 4px 8px #0002}
+#sidePlaced{position:absolute;inset:4%;background-repeat:no-repeat;background-size:contain;background-position:center;filter:drop-shadow(0 8px 7px #0006);display:none;z-index:4}
+.bottle{position:absolute;width:5.6%;height:16%;background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042538_a703fa03-9bb4-49d9-be23-1bde093c65c4.png&w=1500&q=86");background-repeat:no-repeat;background-size:300% 100%;filter:drop-shadow(0 7px 7px #0005);transition:transform .2s;cursor:none}
+.bottle:hover{transform:translateY(-6px) rotate(-3deg)}
+.bottle .tag{background:var(--cream);color:var(--ink);top:100%}.bottle.used .tag{background:var(--teal);color:white}
+.side{position:absolute;width:11%;height:12.4%;background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042538_c8c2be5c-8263-42df-b8b8-08a5f89d3532.png&w=1500&q=86");background-repeat:no-repeat;background-size:300% 100%;filter:drop-shadow(0 8px 8px #0006);cursor:none;transition:transform .2s}
+.side:hover{transform:translateY(-5px)}
+.side .tag{background:var(--teal)}
+.side.used{opacity:.35}
+#steps{position:absolute;left:23%;top:51.2%;width:54%;height:5.1%;background:var(--cream);border-radius:99px;box-shadow:0 5px 12px #0003;display:flex;align-items:center;justify-content:space-around;padding:0 1%;z-index:12;font-size:clamp(8px,.72vw,12px)}
+.step{display:flex;align-items:center;gap:.45em;padding:.35em .6em;border-radius:30px;font-weight:600;white-space:nowrap}.step .num{border:1.5px solid var(--teal);color:var(--teal);border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center}.step.current{background:var(--teal-l)}.step.done .num{background:var(--teal);color:white}
+#total{font:700 1.15cqw "Courier Prime";font-size:1.15cqw;white-space:nowrap;color:var(--ink)}
+#topBtn{background:var(--coral);color:white;border-radius:30px;padding:.65em 1.1em;font-weight:700;white-space:nowrap}#topBtn:disabled{opacity:.4}
+#undo{background:none;color:var(--teal);text-decoration:underline;font-size:inherit;white-space:nowrap}
+#toast{position:absolute;z-index:30;left:50%;top:46%;transform:translate(-50%,-20px) scale(.8);opacity:0;background:var(--teal);color:white;border-radius:30px;padding:.7em 1.5em;font-size:1cqw;font-weight:600;transition:.2s;pointer-events:none;white-space:nowrap}#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#glove{position:fixed;width:58px;height:62px;left:-100px;top:-100px;z-index:1000;pointer-events:none;filter:drop-shadow(0 3px 2px #0004);transform:translate(-5px,-5px)}
+#glove path{fill:var(--coral);stroke:#a8392f;stroke-width:2.2;stroke-linejoin:round}
+#held{position:fixed;left:0;top:0;z-index:999;pointer-events:none;display:none;width:130px;height:130px;background-repeat:no-repeat;filter:drop-shadow(0 12px 12px #0008);transform:translate(-50%,-50%)}
+#receipt{display:none;position:absolute;z-index:50;left:20%;top:8%;width:23%;max-height:85%;overflow:auto;background:var(--cream);padding:2% 2% 3%;box-shadow:0 10px 25px #0005;transform:rotate(-1.2deg);font:clamp(9px,.78vw,13px) "Courier Prime";color:#243d3c}
+#receipt:after{content:"";position:absolute;bottom:-7px;left:0;width:100%;height:8px;background:radial-gradient(circle at 4px 0,transparent 4px,var(--cream) 4.5px) 0 0/12px 8px repeat-x}
+#receipt h2{font:2.2cqw "Lilita One";font-size:2.2cqw;color:var(--teal);text-align:center;margin:0}#receipt .sub{text-align:center;font-weight:bold;font-size:.8em;margin-bottom:12px}
+.receiptLine{display:flex;justify-content:space-between;margin:6px 0;border-bottom:1px dotted #b8b0a7;padding-bottom:4px}.receiptTotal{font-weight:bold;font-size:1.15em;border-top:2px dashed #555;padding-top:8px;margin-top:10px}
+.mode{display:flex;gap:12px;margin:12px 0;font-size:.9em}.mode label{display:flex;align-items:center;gap:4px}
+#checkout{display:none;position:absolute;inset:0;z-index:80;backdrop-filter:blur(8px);background:#fff5;align-items:center;justify-content:center}
+#checkoutCard{width:38%;background:var(--coral-l);padding:3% 4%;border-radius:20px;box-shadow:0 18px 45px #0004;transform:rotate(-1deg);animation:pop .4s cubic-bezier(.2,.9,.2,1)}
+@keyframes pop{from{transform:translateY(40px) rotate(4deg) scale(.8);opacity:0}to{transform:rotate(-1deg) scale(1);opacity:1}}
+#checkout h2{font:3cqw/.95 "Lilita One";font-size:3cqw;color:var(--teal);margin:0 0 16px}
+#checkout input,#checkout select{width:100%;padding:10px 12px;border:2px solid #e9aaa1;border-radius:10px;background:var(--cream);margin:5px 0 10px;color:var(--ink);outline:none}
+#checkout label{font-size:12px;font-weight:600}#checkoutTotal{font:700 1.5cqw "Courier Prime";font-size:1.5cqw;margin:12px 0}
+#placeOrder,#checkoutBtn{background:var(--teal);color:white;border-radius:30px;padding:12px 20px;font-weight:700;width:100%}
+#confirmation{text-align:center;display:none}#confirmation h2{font-size:2.5cqw}.tick{width:58px;height:58px;border-radius:50%;background:var(--teal);color:white;display:grid;place-items:center;font-size:34px;margin:0 auto 12px;animation:pop .4s}
+#backBuild{display:block;text-align:center;color:var(--teal);text-decoration:underline;margin-top:12px;cursor:none}
+#rain{position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.seed{position:absolute;width:5px;height:3px;border-radius:50%;background:#fff1cf;animation:fall 1.3s ease-in forwards;box-shadow:0 1px 2px #0004}.seed.nori{width:4px;height:13px;border-radius:2px;background:#173c31}.seed.green{width:5px;height:5px;background:#5c9d4c}
+@keyframes fall{0%{transform:translateY(-70px) rotate(0);opacity:0}20%{opacity:1}100%{transform:translateY(500px) rotate(450deg);opacity:1}}
+.builderItem{opacity:0;transform:translateY(30px) scale(.8);transition:opacity .4s,transform .55s cubic-bezier(.2,.8,.2,1)}
+body.open .builderItem{opacity:1;transform:none}
+@media(max-aspect-ratio:4/3){#scene{width:100vw;height:56.25vw}#band{font-size:1.2vw}#steps{width:64%;left:18%}}
+</style>
+</head>
+<body>
+<div id="counter"></div>
+<div id="scene">
+<nav id="band">
+<a href="#">Menu</a><a href="#">Build Your Poke Bowl</a><a href="#">Bowls</a><a href="#">Sides</a><a href="#">Drinks</a><a href="#">Help</a>
+<div id="how"><button id="howBtn">How it works　<span style="display:inline-grid;place-items:center;border:1px solid;border-radius:50%;width:18px;height:18px">?</span></button><div id="helpPop"><b>1.</b> Grab rice, then your toppings.<br><b>2.</b> Pick up a bottle and drizzle.<br><b>3.</b> Drop in a side, top it off, check out.</div></div>
+</nav>
+<div id="logo">POKE<span>PAL</span></div><div id="tagline">Fresh bowls.<br>Better days.</div>
+<div class="sticker top">Better together.</div><div class="sticker left">Make it yours!</div><div class="sticker right">Poke Pal!</div>
+<section id="intro">
+<div id="introCopy"><h1>Good things<br>come in bowls.</h1><p>A little rice, a lot of fresh. Build your bowl, sauce it up and grab a side.</p></div>
+<div id="closedBox" title="Open Poke Pal"></div>
+<button id="openBtn">Open for something fresh ↗</button>
+</section>
+<section id="builder">
+<div id="pans"></div>
+<div id="bento" class="builderItem">
+<div id="bowl"><div id="riceSurface"><div id="piles"></div><canvas id="sauceCanvas"></canvas></div></div>
+<div id="sideSpot"><div id="sideCard">Poke Bowl<br><small>Fresh ingredients · Big vibes</small></div><div id="sidePlaced"></div></div>
+</div>
+<div id="bottles"></div><div id="sides"></div>
+<div id="steps" class="builderItem">
+<div class="step current" data-step="0"><span class="num">1</span>Choose base</div><div class="step" data-step="1"><span class="num">2</span>Add proteins</div><div class="step" data-step="2"><span class="num">3</span>Pick toppings</div><div class="step" data-step="3"><span class="num">4</span>Select sauce</div>
+<div id="total">$0.00</div><button id="topBtn" disabled>Top it off ↗</button><button id="undo">↺ Undo</button>
+</div>
+<div id="toast"></div><div id="rain"></div>
+<div id="receipt"><h2>POKE PAL</h2><div class="sub">ONE VERY GOOD BOWL</div><div id="receiptLines"></div><div class="receiptTotal">TOTAL <span id="receiptTotal" style="float:right">$0.00</span></div><div class="mode"><label><input type="radio" name="mode" value="pickup" checked> Pick up</label><label><input type="radio" name="mode" value="delivery"> Delivery +$4</label></div><button id="checkoutBtn" style="background:var(--teal);color:white;border-radius:30px;padding:10px;width:100%">Checkout ↗</button><a id="backBuild">← Back to building</a></div>
+</section>
+<div id="checkout"><div id="checkoutCard">
+<div id="orderForm"><h2>Good food.<br>Coming your way.</h2><label>Your name</label><input id="customerName" placeholder="Your name" required><label>Phone</label><input id="phone" placeholder="Phone" type="tel" required><label id="locationLabel">Pick up at</label><select id="location"><option>Teal Street</option><option>Harbour Market</option></select><div id="checkoutTotal">$8.00</div><button id="placeOrder">Place my order ↗</button></div>
+<div id="confirmation"><div class="tick">✓</div><h2>Order #PP-2481</h2><p>Thanks! Your very good bowl is on its way.</p><button id="again" class="placeOrder" style="background:var(--teal);color:white;border-radius:30px;padding:12px 20px">Build another bowl</button></div>
+</div></div>
+</div>
+<div id="held"></div>
+<svg id="glove" viewBox="0 0 64 68" aria-hidden="true"><path id="glovePath" d="M17 33V14c0-5 8-5 8 0v15-22c0-6 9-6 9 0v22-18c0-6 9-6 9 0v20-12c0-6 9-6 9 0v22c0 15-10 23-25 23-10 0-17-5-21-14L7 39c-2-6 5-10 9-5z"/></svg>
+<script>
+const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const H=(file,w)=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent(CDN+file)+'&w='+w+'&q=86';
+const files={tr:'hf_20261114_042539_ad6880ac-f262-4716-90ed-24c287232feb.png',pl:'hf_20261114_042538_7987a8aa-885b-4db2-a664-50e7ee9fb13f.png',bt:'hf_20261114_042538_a703fa03-9bb4-49d9-be23-1bde093c65c4.png',sd:'hf_20261114_042538_c8c2be5c-8263-42df-b8b8-08a5f89d3532.png'};
+const ingredients=[
+{name:'Sushi rice',price:8,emoji:'🍚',pan:[1539,687,2020,1204],portion:[1569,742,2000,1207],kind:'rice',x:2.4,y:40.6},
+{name:'Salmon',price:3,emoji:'🍣',pan:[51,149,511,638],portion:[48,185,490,647],x:2.4,y:11.8},
+{name:'Tuna',price:3,emoji:'🐟',pan:[542,146,1009,632],portion:[564,187,1006,641],x:12.4,y:11.8},
+{name:'Avocado',price:1,emoji:'🥑',pan:[1043,150,1535,629],portion:[1075,197,1501,656],x:2.4,y:21.4},
+{name:'Edamame',price:.75,emoji:'🫛',pan:[1536,149,1998,631],portion:[1548,193,1982,646],x:12.4,y:21.4},
+{name:'Cucumber',price:.75,emoji:'🥒',pan:[33,687,508,1203],portion:[45,740,497,1214],x:2.4,y:31},
+{name:'Mango',price:1,emoji:'🥭',pan:[535,689,1009,1201],portion:[557,744,992,1214],x:12.4,y:31},
+{name:'Seaweed salad',price:.75,emoji:'🥗',pan:[1044,687,1519,1198],portion:[1057,740,1501,1217],x:12.4,y:40.6}
+];
+const bottles=[{name:'Shoyu',x:31,box:[302,104,691,1222],color:'#3a1c0e'},{name:'Spicy mayo',x:38,box:[826,102,1222,1221],color:'#ee8a3a'},{name:'Ponzu',x:45,box:[1354,107,1746,1218],color:'#e9dcae'}];
+const sides=[{name:'Miso soup',price:2.5,x:83.5,y:8.2,box:[26,323,619,1033]},{name:'Gyoza',price:4,x:83.5,y:21.8,box:[628,447,1458,1037]},{name:'Prawn crackers',price:3.5,x:83.5,y:35.4,box:[1457,304,2036,1048]}];
+const $=s=>document.querySelector(s), money=n=>'$'+n.toFixed(2);
+let rice=false,piles=[],sauceUsed=[],side=null,topped=false,receiptOpen=false,held=null,holdOffset={x:0,y:0},history=[],toastTimer,stroke=null,delivery=false;
+const panEl=$('#pans'),bottleEl=$('#bottles'),sideEl=$('#sides');
+function spriteStyle(el,box,cols,rows){const [x0,y0,x1,y1]=box;const sw=2048,sh=1360;const w=(x1-x0)/sw*100,h=(y1-y0)/sh*100;el.style.backgroundSize=`${cols*100}% ${rows*100}%`;el.style.backgroundPosition=`${cols===1?0:(x0/(sw/cols))*100/(sw/cols)*0:0}% 0%`;el.style.backgroundPosition=`${-(x0/(sw/cols))*100/(sw/cols-0)}% ${-(y0/(sh/rows))*100/(sh/rows-0)}%`;el.style.backgroundPosition=`${-x0/(sw/cols)*100/(sw/cols)}% ${-y0/(sh/rows)*100/(sh/rows)}%`; }
+function setSheet(el,box,cols,rows){let [x0,y0,x1,y1]=box;el.style.backgroundSize=`${cols*100}% ${rows*100}%`;el.style.backgroundPosition=`${(x0/(2048/cols))*100/(2048/cols)*-1}% ${(y0/(1360/rows))*100/(1360/rows)*-1}%`;el.style.backgroundPosition=`${-x0/(2048/cols)*100/(2048/cols)}% ${-y0/(1360/rows)*100/(1360/rows)}%`;}
+function makeSprite(el,box,cols,rows,cell){let col=cell%cols,row=Math.floor(cell/cols);el.style.backgroundSize=`${cols*100}% ${rows*100}%`;el.style.backgroundPosition=`${cols===1?0:col/(cols-1)*100}% ${rows===1?0:row/(rows-1)*100}%`;el.style.backgroundRepeat='no-repeat';}
+function buildItems(){
+ ingredients.forEach((it,i)=>{let e=document.createElement('div');e.className='pan builderItem';e.dataset.type='ingredient';e.dataset.index=i;e.style.left=it.x+'%';e.style.top=it.y+'%';makeSprite(e,it.pan,4,2,[7,0,1,2,3,4,5,6][i]);let tag=document.createElement('div');tag.className='tag';tag.innerHTML=`<b>${it.emoji}</b>${it.name} ${i===0?'$8.00':'+ '+money(it.price)}`;e.append(tag);panEl.append(e);});
+ bottles.forEach((it,i)=>{let e=document.createElement('div');e.className='bottle builderItem';e.dataset.type='bottle';e.dataset.index=i;e.style.left=it.x+'%';e.style.top='4.4%';makeSprite(e,it.box,1,1);e.style.backgroundImage=`url("${H(files.bt,1500)}")`;e.style.backgroundSize='300% 100%';e.style.backgroundPosition=`${i*50}% 0`;let t=document.createElement('div');t.className='tag';t.textContent=it.name+' $0.00';e.append(t);bottleEl.append(e);});
+ sides.forEach((it,i)=>{let e=document.createElement('div');e.className='side builderItem';e.dataset.type='side';e.dataset.index=i;e.style.left=it.x+'%';e.style.top=it.y+'%';e.style.backgroundImage=`url("${H(files.sd,1500)}")`;e.style.backgroundSize='300% 100%';e.style.backgroundPosition=`${i*50}% 0`;let t=document.createElement('div');t.className='tag';t.textContent=it.name+' '+money(it.price);e.append(t);sideEl.append(e);});
+}
+buildItems();
+function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1600)}
+function total(){return (rice?8:0)+piles.reduce((a,p)=>a+ingredients[p.index].price,0)+(side?sides[side].price:0)}
+function updateUI(){let sum=total();$('#total').textContent=money(sum);$('#topBtn').disabled=!(rice&&piles.length);document.querySelectorAll('.pan').forEach(e=>e.classList.toggle('used',e.dataset.index==='0'?rice:piles.some(p=>p.index==e.dataset.index)));document.querySelectorAll('.bottle').forEach((e,i)=>e.classList.toggle('used',sauceUsed.includes(i)));document.querySelectorAll('.side').forEach((e,i)=>e.classList.toggle('used',side===i));let active=rice?(piles.length?(sauceUsed.length?3:2):1):0;document.querySelectorAll('.step').forEach((e,i)=>{e.classList.toggle('current',i===active);e.classList.toggle('done',i<active);e.querySelector('.num').textContent=i<active?'✓':i+1});}
+function save(){history.push(JSON.stringify({rice,piles,sauceUsed,side,topped,receiptOpen}));if(history.length>30)history.shift()}
+function restore(o){rice=o.rice;piles=o.piles;sauceUsed=o.sauceUsed;side=o.side;topped=o.topped;receiptOpen=o.receiptOpen;renderPiles();$('#bowl').classList.toggle('rice',rice);$('#sideCard').style.display=side===null?'block':'none';$('#sidePlaced').style.display=side===null?'none':'block';if(side!==null){$('#sidePlaced').style.backgroundImage=`url("${H(files.sd,1500)}")`;$('#sidePlaced').style.backgroundSize='300% 100%';$('#sidePlaced').style.backgroundPosition=`${side*50}% 0`;}$('#rain').innerHTML='';$('#receipt').style.display=receiptOpen?'block':'none';updateUI();}
+function undo(){if(!history.length)return;restore(JSON.parse(history.pop()));}
+function renderPiles(){let root=$('#piles');root.innerHTML='';piles.forEach((p,i)=>{let e=document.createElement('div');e.className='pile';e.dataset.pile=i;e.style.left=p.x*100+'%';e.style.top=p.y*100+'%';e.style.zIndex=Math.round(p.y*100);makeSprite(e,ingredients[p.index].portion,4,2);root.append(e)});}
+function pick(type,index){if(type==='ingredient'&&index===0&&rice)return;if(type==='ingredient'&&index!==0&&!rice){toast('Start with sushi rice!');return}if(type==='bottle'&&!rice){toast('Start with sushi rice!');return}if(type==='ingredient'&&piles.length>=8){toast('Your bowl is full!');return}save();held={type,index};$('#glove').dataset.state='grab';$('#held').style.display='block';let el=$('#held');el.style.width=type==='ingredient'?'145px':type==='side'?'125px':'82px';el.style.height=type==='ingredient'?'145px':type==='side'?'125px':'160px';el.style.backgroundImage=type==='ingredient'?`url("${H(files.pl,1500)}")`:type==='bottle'?`url("${H(files.bt,1500)}")`:`url("${H(files.sd,1500)}")`;if(type==='ingredient'){makeHeldCrop(ingredients[index].portion,4,2)}if(type==='bottle'){el.style.backgroundSize='300% 100%';el.style.backgroundPosition=`${index*50}% 0`;el.style.transform='translate(-50%,-50%) rotate(-130deg)'}else if(type==='side'){el.style.backgroundSize='300% 100%';el.style.backgroundPosition=`${index*50}% 0`;el.style.transform='translate(-50%,-50%) scale(.8)'}else el.style.transform='translate(-50%,-50%) rotate(-8deg)';}
+function makeHeldCrop(box,cols,rows){let el=$('#held');let [x0,y0,x1,y1]=box;el.style.backgroundSize=`${cols*100}% ${rows*100}%`;el.style.backgroundPosition=`${-x0/(2048/cols)*100/(2048/cols)}% ${-y0/(1360/rows)*100/(1360/rows)}%`;}
+function pointIn(el,x,y){let r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+function scenePoint(x,y){let r=$('#scene').getBoundingClientRect();return {x:(x-r.left)/r.width,y:(y-r.top)/r.height}}
+function inBowl(x,y){return pointIn($('#riceSurface'),x,y)}
+function drop(x,y){if(!held)return;let h=held;held=null;$('#held').style.display='none';$('#glove').dataset.state='open';if(h.type==='ingredient'){if(h.index===0){rice=true;$('#bowl').classList.add('rice');$('#bowl').animate([{transform:'scale(1)'},{transform:'scale(1.04,.94)'},{transform:'scale(1)'}],350);toast('Sushi rice added.')}else if(!rice){toast('Start with sushi rice!')}else if(inBowl(x,y)){let p=scenePoint(x,y),r=$('#riceSurface').getBoundingClientRect(),sx=(x-r.left)/r.width,sy=(y-r.top)/r.height;let dx=(sx-.5)/.43,dy=(sy-.5)/.31,dist=Math.hypot(dx,dy);if(dist>.62){dx*=.62/dist;dy*=.62/dist}let nx=.5+dx*.43,ny=.5+dy*.31;for(let k=0;k<8;k++){let conflict=piles.find(q=>Math.hypot((q.x-nx)*1.3,(q.y-ny)*1.3)<.38);if(!conflict)break;let a=Math.atan2(ny-conflict.y,nx-conflict.x);nx=conflict.x+Math.cos(a)*.3;ny=conflict.y+Math.sin(a)*.3;nx=Math.max(.08,Math.min(.92,nx));ny=Math.max(.08,Math.min(.92,ny));}piles.push({index:h.index,x:nx,y:ny});toast(ingredients[h.index].name+' added.');}else toast('Drop it in the bowl!');}
+if(h.type==='bottle'){if(inBowl(x,y)){sauceUsed.push(h.index);drawDotSauce(x,y,bottles[h.index].color);toast(bottles[h.index].name+' on top.')}else toast('Drizzle over your bowl!');}
+if(h.type==='side'){if(pointIn($('#sideSpot'),x,y)){side=h.index;$('#sideCard').style.display='none';$('#sidePlaced').style.display='block';$('#sidePlaced').style.backgroundImage=`url("${H(files.sd,1500)}")`;$('#sidePlaced').style.backgroundSize='300% 100%';$('#sidePlaced').style.backgroundPosition=`${h.index*50}% 0`;$('#sidePlaced').animate([{transform:'scale(.7) translateY(-20px)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],400);toast(sides[h.index].name+' on the side.')}else toast('Drop it in the side spot!');}
+updateUI();}
+function drawDotSauce(x,y,color){let c=$('#sauceCanvas'),r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;let ctx=c.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);let px=x-r.left,py=y-r.top;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#32180f';ctx.lineWidth=r.width*.052;ctx.beginPath();ctx.moveTo(px-5,py-4);ctx.lineTo(px+5,py+4);ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=r.width*.042;ctx.beginPath();ctx.moveTo(px-5,py-5);ctx.lineTo(px+5,py+5);ctx.stroke();ctx.strokeStyle='#ffffff88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px-4,py-7);ctx.lineTo(px+2,py-1);ctx.stroke();}
+function sauceStart(x,y){if(!held||held.type!=='bottle'||!inBowl(x,y))return;let c=$('#sauceCanvas'),r=c.getBoundingClientRect();if(!c.width){c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;}let ctx=c.getContext('2d');ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stroke={ctx,r,color:bottles[held.index].color,last:{x:x-r.left,y:y-r.top},moved:0};}
+function sauceMove(x,y){if(!stroke)return;let s=stroke,px=x-s.r.left,py=y-s.r.top,dx=px-s.last.x,dy=py-s.last.y;s.moved+=Math.hypot(dx,dy);s.ctx.lineCap='round';s.ctx.lineJoin='round';s.ctx.strokeStyle='#32180f';s.ctx.lineWidth=s.r.width*.052;s.ctx.beginPath();s.ctx.moveTo(s.last.x,s.last.y);s.ctx.lineTo(px,py);s.ctx.stroke();s.ctx.strokeStyle=s.color;s.ctx.lineWidth=s.r.width*.042;s.ctx.beginPath();s.ctx.moveTo(s.last.x,s.last.y);s.ctx.lineTo(px,py);s.ctx.stroke();s.ctx.strokeStyle='#ffffff88';s.ctx.lineWidth=2;s.ctx.beginPath();s.ctx.moveTo(s.last.x-1,s.last.y-2);s.ctx.lineTo(px-1,py-2);s.ctx.stroke();s.last={x:px,y:py};}
+function finishSauce(){if(stroke){if(stroke.moved<4){let c=$('#sauceCanvas');c.getContext('2d').clearRect(0,0,c.width,c.height)}else{if(!sauceUsed.includes(held?.index))sauceUsed.push(held?.index??0);toast((bottles[held?.index??0]?.name||'Sauce')+' on top.');}stroke=null;updateUI();}}
+function startOpen(){document.body.classList.add('open');toast('Grab some sushi rice to start.');}
+$('#openBtn').onclick=startOpen;$('#closedBox').onclick=startOpen;$('#howBtn').onclick=()=>$('#helpPop').classList.toggle('show');
+let pointer={x:0,y:0,down:false};
+document.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;$('#glove').style.left=e.clientX+'px';$('#glove').style.top=e.clientY+'px';if(held){$('#held').style.left=e.clientX+'px';$('#held').style.top=e.clientY+'px';if(held.type==='bottle')sauceMove(e.clientX,e.clientY);$('#bento').classList.toggle('hovered',inBowl(e.clientX,e.clientY));}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#checkout')||e.target.closest('#receipt')||e.target.closest('#steps')||e.target.closest('#band')||e.target.closest('#intro'))return;let item=e.target.closest('.pan,.bottle,.side');if(item&&!held){pick(item.dataset.type,+item.dataset.index);if(held?.type==='bottle')sauceStart(e.clientX,e.clientY);e.preventDefault();return;}if(held){if(held.type==='bottle'&&inBowl(e.clientX,e.clientY))sauceStart(e.clientX,e.clientY);else drop(e.clientX,e.clientY);return;}let pile=e.target.closest('.pile');if(pile){save();let idx=+pile.dataset.pile,removed=piles.splice(idx,1)[0];toast(ingredients[removed.index].name+' removed.');renderPiles();updateUI();}});
+document.addEventListener('pointerup',e=>{if(stroke){finishSauce();if(held){let idx=held.index;held=null;$('#held').style.display='none';$('#glove').dataset.state='open';updateUI();}}else if(held)drop(e.clientX,e.clientY);$('#bento').classList.remove('hovered');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&held){held=null;stroke=null;$('#held').style.display='none';$('#glove').dataset.state='open';}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}});
+document.addEventListener('pointerover',e=>{let interactive=e.target.closest('button,a,.pan,.bottle,.side,.pile,#bento,input,select');$('#glove').dataset.state=held?'grab':interactive?'point':'open';});
+function topOff(){if(!rice||!piles.length)return;save();topped=true;$('#rain').innerHTML='';for(let i=0;i<90;i++){let s=document.createElement('i');s.className='seed '+(i%3===0?'nori':i%3===1?'green':'');s.style.left=Math.random()*100+'%';s.style.top=(-Math.random()*40)+'px';s.style.animationDelay=Math.random()*.55+'s';$('#rain').append(s);}toast('One very good bowl.');setTimeout(printReceipt,650);}
+$('#topBtn').onclick=topOff;
+function printReceipt(){receiptOpen=true;$('#receipt').style.display='block';let lines=$('#receiptLines');lines.innerHTML='';let entries=[['Sushi rice',8],...piles.map(p=>[ingredients[p.index].name,ingredients[p.index].price]),...sauceUsed.map(i=>[bottles[i].name,'ON US']),...(side!==null?[[sides[side].name,sides[side].price]]:[])];entries.forEach((entry,i)=>setTimeout(()=>{let d=document.createElement('div');d.className='receiptLine';d.innerHTML=`<span>${entry[0]}</span><span>${typeof entry[1]==='number'?money(entry[1]):entry[1]}</span>`;lines.append(d);},i*110));setTimeout(()=>updateReceiptTotal(),entries.length*110);}
+function updateReceiptTotal(){let v=total()+(delivery?4:0);let el=$('#receiptTotal'),start=0,t0=performance.now();function tick(now){let p=Math.min(1,(now-t0)/450);el.textContent=money(start+(v-start)*p);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);}
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener('change',()=>{delivery=r.value==='delivery';updateReceiptTotal();}));
+$('#checkoutBtn').onclick=()=>{$('#checkout').style.display='flex';$('#locationLabel').textContent=delivery?'Deliver to':'Pick up at';$('#location').innerHTML=delivery?'<option>12 Coral Lane</option><option>8 Seaside Road</option>':'<option>Teal Street</option><option>Harbour Market</option>';$('#checkoutTotal').textContent=money(total()+(delivery?4:0));};
+$('#backBuild').onclick=()=>{$('#receipt').style.display='none';receiptOpen=false;$('#rain').innerHTML='';topped=false;};
+$('#placeOrder').onclick=()=>{if(!$('#customerName').value.trim()||!$('#phone').value.trim()){toast('Please add your name and phone.');return}$('#orderForm').style.display='none';$('#confirmation').style.display='block';};
+$('#again').onclick=()=>{rice=false;piles=[];sauceUsed=[];side=null;topped=false;receiptOpen=false;history=[];delivery=false;$('#checkout').style.display='none';$('#orderForm').style.display='block';$('#confirmation').style.display='none';$('#receipt').style.display='none';$('#bowl').classList.remove('rice');$('#sideCard').style.display='block';$('#sidePlaced').style.display='none';$('#sauceCanvas').getContext('2d').clearRect(0,0,$('#sauceCanvas').width,$('#sauceCanvas').height);$('#rain').innerHTML='';renderPiles();updateUI();toast('Let’s build another bowl!');};
+$('#undo').onclick=undo;
+document.addEventListener('click',e=>{if(!e.target.closest('#how'))$('#helpPop').classList.remove('show')});
+updateUI();
+</script>
+</body></html>
